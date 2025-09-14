@@ -1,0 +1,58 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>
+      Mis Películas
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Mis Películas</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <ion-grid *ngIf="listPelicula.length === 0" class="empty-state">
+    <ion-row>
+      <ion-col>
+        <ion-icon name="videocam-outline" size="large"></ion-icon>
+        <ion-text>
+          <ion-label>
+            <h2>No hay películas</h2>
+          </ion-label>
+        </ion-text>
+        <ion-text>
+          <ion-label>
+            <p>Agrega tu primera película tocando el botón +</p>
+          </ion-label>
+        </ion-text>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <ion-list *ngIf="listPelicula.length > 0">
+      <ion-item *ngFor="let pelicula of listPelicula" (click)="editar(pelicula.id)">
+        <ion-card class="movie-card">
+          <ion-item class="movie-image-container">
+            <ion-img [src]="pelicula.imagen" [alt]="pelicula.nombre" class="movie-image"></ion-img>
+          </ion-item>
+          <ion-card-header>
+            <ion-card-title class="movie-title">id :{{ pelicula.id }}</ion-card-title>
+          </ion-card-header>
+          <ion-card-header>
+            <ion-card-title class="movie-title">Nombre: {{ pelicula.nombre }}</ion-card-title>
+          </ion-card-header>
+          <ion-card-content>
+            <ion-label class="movie-description">Descripcion: {{ pelicula.descripcion }}</ion-label>
+          </ion-card-content>
+          <ion-button color="danger" (click)="$event.stopPropagation(); delete(pelicula)">Eliminar</ion-button>
+        </ion-card>
+      </ion-item>
+  </ion-list>
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button (click)="addPelicula()" color="primary">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

@@ -1,0 +1,44 @@
+ion-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px;
+}
+
+ion-title {
+  margin-bottom: 24px;
+  font-size: 1.6rem;
+  font-weight: bold;
+  text-align: center;
+}
+
+ion-input {
+  margin-bottom: 16px;
+  width: 100%;
+  max-width: 400px;
+}
+
+ion-item.movie-image-container {
+  justify-content: center;
+  align-items: center;
+  margin: 24px 0;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  min-height: 200px;
+  background: #f8f8f8;
+}
+
+ion-img.movie-image {
+  width: 220px;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  background: #fff;
+}
+
+ion-button {
+  margin-top: 24px;
+  width: 100%;
+  max-width: 400px;
+}

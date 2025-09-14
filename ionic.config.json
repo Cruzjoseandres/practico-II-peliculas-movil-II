@@ -1,0 +1,7 @@
+{
+  "name": "practico-2-peliculas-moviles-II",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

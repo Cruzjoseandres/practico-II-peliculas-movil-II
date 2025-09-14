@@ -1,0 +1,14 @@
+<ion-content>
+  <ion-title>Formulario de Pelicula</ion-title>
+  <ion-input [formControl]="nombre" label="Nombre de la Pelicula"></ion-input>
+  <ion-input [formControl]="descripcion" label="Descripcion"></ion-input>
+  <ion-input [formControl]="imagen" label="Url de la Imagen"></ion-input>
+  {{mensage()}}
+
+  <ion-item class="movie-image-container">
+    <ion-img [src]="imagen.value" [alt]="imagen.value" class="movie-image"></ion-img>
+  </ion-item>
+
+  <ion-button (click)="guardarDatos()">Guardar</ion-button>
+
+</ion-content>
